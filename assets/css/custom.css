@@ -640,3 +640,71 @@ html.dark:has(#im-blog-page) .im-terms {
   background: rgba(var(--color-neutral-800), 0.8);
   border-color: rgb(var(--color-neutral-700));
 }
+
+/* Blog post FAQ: collapsible questions (layouts/shortcodes/faq.html) */
+.im-faq {
+  margin-top: 1rem;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+
+.im-faq-item {
+  border-bottom: 1px solid rgb(var(--color-neutral-300));
+}
+
+.im-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 600;
+  color: rgb(var(--color-neutral-900));
+  cursor: pointer;
+  list-style: none;
+}
+
+.im-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus sign that turns into a cross when open */
+.im-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: rgb(var(--color-primary-600));
+  transition: transform 0.2s ease;
+}
+
+.im-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.im-faq-item summary:hover {
+  color: rgb(var(--color-primary-600));
+}
+
+.im-faq-item p {
+  margin: 0 0 1rem;
+  color: rgb(var(--color-neutral-700));
+}
+
+.dark .im-faq,
+.dark .im-faq-item {
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.dark .im-faq-item summary {
+  color: rgb(var(--color-neutral-100));
+}
+
+.dark .im-faq-item summary:hover,
+.dark .im-faq-item summary::after {
+  color: rgb(var(--color-primary-400));
+}
+
+.dark .im-faq-item p {
+  color: rgb(var(--color-neutral-300));
+}

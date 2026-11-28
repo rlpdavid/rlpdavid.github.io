@@ -292,6 +292,22 @@ and is never published. Keep it for copying.
 - Overviews: `/categories/` and `/tags/`.
 - Settings: `[taxonomies]` in `config/_default/hugo.toml`; `showTaxonomies`, `[taxonomy]` and `[term]` in `params.toml`.
 
+### SEO fields for posts (optional)
+
+See `content/blog/website-fake-pages-overnight/index.md` for a full example.
+
+| Front matter | Effect |
+|---|---|
+| `seo_title` | Replaces the browser/Google title (otherwise "Title · The Island Monkeys") |
+| `description` | Meta description (Google snippet) |
+| `keywords`, `about`, `breadcrumb` | Go into the post's schema.org `@graph` |
+| `faq` (question/answer list) | FAQPage schema; show it on the page with `{{</* faq */>}}` (schema must match visible content) |
+| `focus_keyphrase`, `keyphrase_synonyms` | Notes only, not output |
+
+Every blog post gets an Organization / WebSite / WebPage / BreadcrumbList / BlogPosting graph from
+`layouts/partials/blog-schema.html` (via the theme override `layouts/partials/schema.html`). The schema
+image is the post's feature image, when there is one.
+
 ### Author
 
 The author box is hidden (`showAuthor = false` under `[article]` in `params.toml`).

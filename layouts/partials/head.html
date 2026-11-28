@@ -13,6 +13,11 @@
     {{ $homeTitle := .Params.seoTitle | default .Site.Title }}
     <title>{{ $homeTitle | emojify }}</title>
     <meta name="title" content="{{ $homeTitle | emojify }}">
+  {{ else if .Params.seo_title | default .Params.seoTitle }}
+    {{/* The Island Monkeys: optional seo_title / seoTitle front matter replaces the whole title (e.g. blog posts) */}}
+    {{ $seoTitle := .Params.seo_title | default .Params.seoTitle }}
+    <title>{{ $seoTitle | plainify | emojify }}</title>
+    <meta name="title" content="{{ $seoTitle | plainify | emojify }}">
   {{ else }}
     <title>{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}</title>
     <meta name="title" content="{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}">

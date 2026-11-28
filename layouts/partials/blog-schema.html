@@ -1,0 +1,98 @@
+{{/* schema.org @graph for a blog post: Organization, WebSite, WebPage, BreadcrumbList, BlogPosting,
+     plus FAQPage when the post has `faq` front matter. Called from layouts/partials/schema.html.
+     Optional front matter: seo_title, breadcrumb, keywords, about (list of {type, name, sameAs}),
+     faq (list of {question, answer}; show it on the page too with {{< faq >}}). */}}
+{{ $home := site.Home.Permalink }}
+{{ $url := .Permalink }}
+{{ $iso8601 := "2006-01-02T15:04:05-07:00" }}
+{{ $seoTitle := .Params.seo_title | default .Params.seoTitle | default .Title }}
+
+{{ $org := dict
+  "@type" "Organization"
+  "@id" (printf "%s#organization" $home)
+  "name" site.Title
+  "url" $home
+}}
+{{ with site.Params.Logo }}
+  {{ with resources.Get . }}
+    {{ $org = merge $org (dict "logo" (dict
+      "@type" "ImageObject"
+      "@id" (printf "%s#logo" $home)
+      "url" .Permalink
+      "caption" site.Title)) }}
+  {{ end }}
+{{ end }}
+
+{{ $website := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" $home)
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "publisher" (dict "@id" (printf "%s#organization" $home))
+}}
+
+{{ $webpage := dict
+  "@type" "WebPage"
+  "@id" (printf "%s#webpage" $url)
+  "url" $url
+  "name" $seoTitle
+  "isPartOf" (dict "@id" (printf "%s#website" $home))
+  "breadcrumb" (dict "@id" (printf "%s#breadcrumb" $url))
+}}
+
+{{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) }}
+{{ with .Parent }}
+  {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+{{ end }}
+{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (.Params.breadcrumb | default .Title) "item" $url) }}
+{{ $breadcrumb := dict
+  "@type" "BreadcrumbList"
+  "@id" (printf "%s#breadcrumb" $url)
+  "itemListElement" $crumbs
+}}
+
+{{ $article := dict
+  "@type" "BlogPosting"
+  "@id" (printf "%s#article" $url)
+  "isPartOf" (dict "@id" (printf "%s#webpage" $url))
+  "headline" .Title
+  "mainEntityOfPage" $url
+  "datePublished" (.PublishDate.Format $iso8601)
+  "dateModified" (.Lastmod.Format $iso8601)
+  "author" (dict "@id" (printf "%s#organization" $home))
+  "publisher" (dict "@id" (printf "%s#organization" $home))
+}}
+{{ with .Description }}{{ $article = merge $article (dict "description" .) }}{{ end }}
+{{ with .Params.keywords | default .Params.tags }}{{ $article = merge $article (dict "keywords" .) }}{{ end }}
+
+{{/* Image: featureimage front matter, else the first image with "feature" in its name */}}
+{{ $image := "" }}
+{{ with .Params.featureimage }}{{ with $.Resources.Get . }}{{ $image = . }}{{ end }}{{ end }}
+{{ if not $image }}{{ $image = .Resources.GetMatch "*feature*" }}{{ end }}
+{{ with $image }}
+  {{ $article = merge $article (dict "image" (dict "@type" "ImageObject" "url" .Permalink)) }}
+{{ end }}
+
+{{ with .Params.about }}
+  {{ $about := slice }}
+  {{ range . }}
+    {{ $about = $about | append (dict "@type" (.type | default "Thing") "name" .name "sameAs" .sameAs) }}
+  {{ end }}
+  {{ $article = merge $article (dict "about" $about) }}
+{{ end }}
+
+{{ $graph := slice $org $website $webpage $breadcrumb $article }}
+
+{{ with .Params.faq }}
+  {{ $questions := slice }}
+  {{ range . }}
+    {{ $questions = $questions | append (dict
+      "@type" "Question"
+      "name" .question
+      "acceptedAnswer" (dict "@type" "Answer" "text" .answer)) }}
+  {{ end }}
+  {{ $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $url) "mainEntity" $questions) }}
+{{ end }}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
