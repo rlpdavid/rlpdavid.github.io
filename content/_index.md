@@ -94,6 +94,8 @@ Architecture, search and marketing, managed by one team.
   <span class="im-pill">Mailchimp</span>
 </div>
 
+<p class="im-more not-prose"><a href="/blog/what-we-do/">How we can help your business →</a></p>
+
 ## Industry Specializations {#industries}
 
 Deep experience where digital performance matters most.
