@@ -35,6 +35,7 @@ keywords:
 # Canonical URL is set automatically to this page's own address: /blog/what-we-do/
 # Banner image (page header, blog cards, schema image) and social-share image
 featureimage: "IslandMonkeysBlogPostBanner.jpg"
+featureimagealt: "Illustration of a website on a platform, connected to a security shield, email, a search growth chart and an online shop, with palm trees and beach huts behind"
 images: ["IslandMonkeysBlogPostBanner.jpg"]
 ---
 

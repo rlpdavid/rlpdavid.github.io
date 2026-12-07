@@ -1,0 +1,10 @@
+{{/* Single customer tile (the home page renders customers from content/_index.md; kept for other pages).
+     Usage: {{< customer name="..." industry="..." image="img/customers/x.jpg" url="https://..." >}}{{< /customer >}} */}}
+{{ $img := resources.Get (.Get "image") }}
+<div class="reveal-color">
+  <a class="client" href="{{ .Get "url" | default "#" }}" target="_blank" rel="noopener">
+    {{ with $img }}{{ $f := .Fill "800x500 webp q85 Top" }}<span class="media"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Homepage of the {{ $.Get "name" }} website" loading="lazy"></span>{{ else }}{{ partial "placeholder.html" (dict "label" "Screenshot") }}{{ end }}
+    <span class="client-name">{{ .Get "name" }}</span>
+    {{ with .Get "industry" }}<span class="client-industry">{{ . }}</span>{{ end }}
+  </a>
+</div>

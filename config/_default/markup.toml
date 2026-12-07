@@ -1,5 +1,5 @@
 # -- Markup --
-# These settings are required for the theme to function.
+# Markdown rendering. unsafe = true allows raw HTML in posts.
 
 [goldmark]
   [goldmark.parser]

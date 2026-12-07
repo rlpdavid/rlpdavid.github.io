@@ -28,8 +28,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
       with:
-        # Blowfish theme is a git submodule
-        submodules: recursive
         # Fetch history for Hugo's .GitInfo and .Lastmod
         fetch-depth: 0
 

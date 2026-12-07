@@ -1,0 +1,32 @@
+{{/* Blog list (/blog/). Newest post is featured on page 1; the rest follow in the grid.
+     Paging uses Hugo's default page size and URLs (/blog/page/2/ ...). */}}
+{{ define "main" }}
+  {{ $pag := .Paginate (where .RegularPages "Draft" false).ByDate.Reverse }}
+  <div class="container">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="lead">{{ . }}</div>{{ else }}{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}{{ end }}
+    </header>
+
+    {{ $items := $pag.Pages }}
+    {{ if and (eq $pag.PageNumber 1) $items }}
+      {{ partial "article-card.html" (dict "page" (index $items 0) "featured" true "heading" "h2") }}
+      {{ $items = after 1 $items }}
+    {{ end }}
+
+    <div class="list-head">
+      <h2>All articles</h2>
+      {{ partial "category-filter.html" (dict "current" .) }}
+    </div>
+    {{ with $items }}
+      <div class="card-grid">
+        {{ range . }}{{ partial "article-card.html" (dict "page" .) }}{{ end }}
+      </div>
+    {{ else }}
+      {{ if not $pag.Pages }}<p class="empty">New articles are on the way. Check back soon.</p>{{ else }}<p class="empty">That's everything for now. More articles are on the way.</p>{{ end }}
+    {{ end }}
+    {{ partial "pagination.html" $pag }}
+  </div>
+  <div class="section"></div>
+  {{ partial "contact-cta.html" . }}
+{{ end }}

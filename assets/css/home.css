@@ -1,0 +1,116 @@
+/* Home page sections */
+
+/* Hero: text left, image right; stacks on mobile.
+   Sized against the screen height (svh) so the whole About text block
+   (intro + philosophy) fits in the first screen on laptops and desktops. */
+.hero { padding-block: var(--space-5) var(--space-4); }
+@media (min-width: 1024px) {
+  .hero { padding-block: clamp(1.5rem, 5svh, 4rem) clamp(1.5rem, 4svh, 3rem); }
+  .hero h1 { font-size: clamp(2.5rem, 6.5svh, 3.75rem); }
+  .hero .lead { font-size: 1.125rem; }
+}
+.hero-grid { display: grid; gap: var(--space-6); align-items: center; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 11fr 9fr; gap: var(--space-8); } }
+.hero h1 { max-width: 14ch; }
+.hero .lead { margin-top: var(--space-3); max-width: 34rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+.hero-media .placeholder { --ratio: 4 / 3; }
+.hero-media img { border-radius: var(--radius); width: auto; max-width: 100%; max-height: 46svh; margin-inline: auto; }
+/* multiply blends the photo's off-white backdrop into the white page, so no box edge shows */
+.hero-media img { mix-blend-mode: multiply; }
+/* Phones and portrait tablets: hide the hero image so About is reached in the first screen */
+@media (max-width: 1023px) { .hero-media { display: none; } }
+
+/* First screen: hero + About band fill the window below the header, so the
+   About band sits just above the bottom edge (the hero takes up the slack). */
+.first-fold { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-height)); padding-bottom: clamp(0.75rem, 2svh, 1.5rem); }
+.first-fold .hero { flex: 1; display: flex; align-items: center; }
+
+/* Phones: each homepage section gets full top spacing and a thin rule above it,
+   so the stacked sections read as separate blocks */
+@media (max-width: 767px) {
+  .home-sections > .section, .home-sections > .section + .section { padding-top: var(--section-space); border-top: 1px solid var(--color-border); }
+  .home-sections > .section:first-child { border-top: 0; }
+}
+
+/* About: separated from the hero by horizontal rules above and below */
+.section-ruled { border-block: 1px solid var(--color-border); }
+/* Compact vertical spacing shared by About and Our Philosophy */
+.section.section-compact { padding-block: clamp(1.75rem, 5svh, 3.5rem); }
+.section.section-compact + .section { padding-top: var(--section-space); }
+
+/* About: heading left, text right; philosophy columns below */
+.split { display: grid; gap: var(--space-3) var(--space-8); }
+@media (min-width: 1024px) { .split { grid-template-columns: 5fr 7fr; } .split-divided > :last-child { border-left: 1px solid var(--color-border); padding-left: var(--space-8); } }
+.split-body > * + * { margin-top: var(--space-2); }
+.split-body p { color: var(--color-muted); font-size: 1.0625rem; }
+.split-body p.lead { color: var(--color-text); }
+.about-sub { font-size: 1.25rem; }
+
+/* Open columns separated by thin rules on desktop (services, philosophy) */
+.columns { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+@media (min-width: 768px) { .columns { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+@media (min-width: 768px) {
+  .column { padding-inline: var(--space-4); border-left: 1px solid var(--color-border); }
+  .column:first-child { padding-left: 0; border-left: 0; }
+  .column:last-child { padding-right: 0; }
+}
+.column .icon { margin-bottom: var(--space-2); }
+.column h3 { margin-bottom: var(--space-2); }
+.column p, .column li { color: var(--color-muted); font-size: 0.9375rem; }
+.column ul { padding-left: 1.1rem; display: grid; gap: var(--space-1); }
+.column li::marker { color: var(--color-subtle); }
+.section-link { margin-top: var(--space-5); }
+
+/* Industries: image left (~55%), text right */
+.industry-list { display: grid; gap: var(--space-6); }
+.industry { display: grid; gap: var(--space-3); align-items: center; }
+@media (min-width: 1024px) { .industry { grid-template-columns: 11fr 9fr; gap: var(--space-6); } }
+.industry .placeholder { --ratio: 21 / 9; }
+.industry .media img { height: auto; }
+.industry-body > * + * { margin-top: var(--space-2); }
+.industry-body p, .industry-body li { color: var(--color-muted); font-size: 0.9375rem; }
+.industry-body ul { padding-left: 1.1rem; display: grid; gap: var(--space-1); }
+.industry-body strong { color: var(--color-text); font-weight: 600; }
+.industry-body .link-arrow { margin-top: var(--space-3); }
+
+/* Customers ("Trusted by"): 4 / 2 / 1 columns of real screenshots */
+.client-grid { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: 1fr; list-style: none; padding: 0; }
+@media (min-width: 640px) { .client-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .client-grid { grid-template-columns: repeat(4, 1fr); } }
+.client { display: block; text-decoration: none; }
+.client .media { aspect-ratio: 16 / 10; border: 1px solid var(--color-border); }
+.client .media img { object-position: top; }
+.client-name { display: block; margin-top: var(--space-2); font-weight: 600; font-size: 0.9375rem; text-align: center; }
+.client-industry { display: block; font-size: 0.8125rem; color: var(--color-muted); text-align: center; }
+a.client:hover .client-name { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Technology row */
+.tech { padding-top: 0; }
+/* Scrolling logo strip: the track holds two identical lists and slides left by one list width */
+.marquee {
+  overflow: hidden; margin-top: var(--space-2);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 70s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.tech-list { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-7); padding: 0 var(--space-7) 0 0; margin: 0; list-style: none; }
+.tech-list li {
+  display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap;
+  font-size: 1rem; font-weight: 600; color: var(--color-muted); transition: color 150ms ease;
+}
+.tech-list li:hover { color: var(--color-text); }
+.tech-list svg { height: 2rem; width: auto; flex-shrink: 0; }
+.tech-list .tech-wordmark svg, .tech-list .tech-wordmark img { height: 1.375rem; }
+/* Image logos (PNG/JPG/WebP): greyed and softened to sit with the single-colour SVG logos; full colour on hover */
+.tech-list .tech-logo-img img { height: 2rem; width: auto; filter: grayscale(1); opacity: 0.75; mix-blend-mode: multiply; transition: filter 150ms ease, opacity 150ms ease; }
+.tech-list .tech-logo-img:hover img { filter: none; opacity: 1; }
+.tech-list .tech-name { font-size: 1.0625rem; letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; }
+  .tech-list { flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; }
+  .tech-list[aria-hidden="true"] { display: none; }
+}

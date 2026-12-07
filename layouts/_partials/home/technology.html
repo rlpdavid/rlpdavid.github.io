@@ -1,0 +1,42 @@
+{{/* "The technology we work with": an endlessly scrolling strip of brand logos.
+     The list is printed twice so the loop is seamless; the copy is hidden from screen readers.
+     With reduced motion turned on, the strip stops and wraps as a static row. */}}
+{{ $d := .data }}
+{{ define "_partials/tech-items" }}
+  {{ range . }}
+    {{ $name := cond (reflect.IsMap .) .name . }}
+    {{ $logo := cond (reflect.IsMap .) (.logo | default "") "" }}
+    {{/* logo file: assets/icons/brands/<logo>.svg (inline, recoloured) or .png/.jpg/.webp (shown as an image).
+         Wide logos (wordmarks) get .tech-wordmark so they are drawn shorter and match the square icons visually.
+         Optional per item: crop = "WIDTHxHEIGHT" (centre crop, trims empty space), brighten = 1-20 (turns an
+         off-white background pure white so it disappears into the page). */}}
+    {{ $it := . }}
+    {{ with and $logo (resources.GetMatch (printf "icons/brands/%s.*" $logo)) }}
+      {{ if eq .MediaType.SubType "svg" }}
+        {{ $vb := index (findRESubmatch `viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"` .Content 1) 0 }}
+        {{ $wide := gt (div (float (index $vb 1)) (float (index $vb 2))) 1.8 }}
+        <li class="tech-logo{{ if $wide }} tech-wordmark{{ end }}" title="{{ $name }}">{{ .Content | safeHTML }}<span class="sr-only">{{ $name }}</span></li>
+      {{ else }}
+        {{ $src := . }}
+        {{ with $it.crop }}{{ $src = $src.Crop (printf "%s Center" .) }}{{ end }}
+        {{ with $it.brighten }}{{ $src = $src | images.Filter (images.Brightness .) }}{{ end }}
+        {{ $img := $src.Resize (printf "x%d webp q90" (cond (gt $src.Height 96) 96 $src.Height)) }}
+        {{ $wide := gt (div (float $img.Width) $img.Height) 1.8 }}
+        <li class="tech-logo tech-logo-img{{ if $wide }} tech-wordmark{{ end }}" title="{{ $name }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $name }}" loading="lazy"></li>
+      {{ end }}
+    {{ else }}
+      <li class="tech-name">{{ $name }}</li>
+    {{ end }}
+  {{ end }}
+{{ end }}
+<section class="section tech" id="{{ $d.id }}" aria-labelledby="{{ $d.id }}-title">
+  <div class="container">
+    <h2 class="eyebrow" id="{{ $d.id }}-title">{{ $d.title }}</h2>
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="tech-list">{{ partial "tech-items" $d.items }}</ul>
+        <ul class="tech-list" aria-hidden="true">{{ partial "tech-items" $d.items }}</ul>
+      </div>
+    </div>
+  </div>
+</section>

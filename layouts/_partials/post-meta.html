@@ -1,0 +1,5 @@
+{{- /* Date · reading time */ -}}
+<div class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat | default "2 January 2006") }}</time>
+  <span>{{ .ReadingTime }} min read</span>
+</div>

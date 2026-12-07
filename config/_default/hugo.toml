@@ -1,7 +1,6 @@
 # -- Site Configuration --
-# Theme docs: https://blowfish.page/docs/configuration/
+# v2: no theme. All templates live in layouts/, styles in assets/css/.
 
-theme = "blowfish"
 baseURL = "https://theislandmonkeys.com/"
 defaultContentLanguage = "en"
 
@@ -19,10 +18,29 @@ enableEmoji = true
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
+# Same page size as the v1 site, so blog/category page URLs stay the same
+[pagination]
+  pagerSize = 100
+
 [sitemap]
   changefreq = "monthly"
   filename = "sitemap.xml"
   priority = 0.5
+
+# Related posts at the end of each article: shared tags and categories
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
 
 # Google Analytics 4 (only added to production builds, not hugo server)
 [services]

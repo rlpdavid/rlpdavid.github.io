@@ -12,5 +12,3 @@ description: "Insights on web infrastructure, SEO & GEO, and digital marketing f
 ---
 
 Insights on web infrastructure, search and marketing from The Island Monkeys.
-
-{{< blog-categories >}}

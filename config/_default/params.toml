@@ -1,27 +1,26 @@
-# -- Theme Options --
-# Docs: https://blowfish.page/docs/configuration/#theme-parameters
+# -- Site options (read by the templates in layouts/) --
 
-colorScheme = "ocean"
-defaultAppearance = "light" # light or dark
-autoSwitchAppearance = true
+# Category and tag pages are left out of sitemap.xml (same as the v1 site)
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]
 
-enableSearch = false
-enableCodeCopy = false
-disableTextInHeader = true # the logo already shows the name
-fingerprintAlgorithm = "sha512"
+# Blog post pages
+[article]
+  showTableOfContents = true
+  # The contents box only appears when a post has at least this many H2 sections
+  tocMinSections = 4
+  showRelatedContent = true
+  relatedContentLimit = 3
+  sharingLinks = ["linkedin", "facebook", "whatsapp", "email"]
 
-[header]
-  layout = "fixed" # basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur
+# Closing call-to-action band (home page, blog list and posts)
+[cta]
+  title = "See how we can help you"
+  text = "Let's talk about elevating your digital real estate."
+  button = "Tell Us About Your Project"
 
+# Footer
 [footer]
-  showMenu = false
-  showCopyright = true
-  showThemeAttribution = false
-  showAppearanceSwitcher = true
-  showScrollToTop = true
-  # 3-column footer (contact, menu, services). Set to true to show it again.
-  showColumns = false
-  # Services listed in the expanded footer (layouts/partials/footer.html)
   services = [
     "Architecture & Management",
     "SEO & GEO",
@@ -29,64 +28,13 @@ fingerprintAlgorithm = "sha512"
     "Email Marketing & Retention",
   ]
 
-[homepage]
-  # "custom" renders layouts/partials/home/custom.html (one-page layout)
-  layout = "custom"
-  # Set to true (and see content/blog/_index.md) once the blog is enabled
-  showRecent = false
-  showRecentItems = 3
-  showMoreLink = false
-  showMoreLinkDest = "/blog/"
-
-[article]
-  showDate = true
-  # Author box hidden on posts (the author is still in the page's structured data)
-  showAuthor = false
-  showReadingTime = true
-  showWordCount = false
-  showBreadcrumbs = true
-  showEdit = false
-  # Big feature image at the top of each post (uses the post's feature* image)
-  showHero = true
-  heroStyle = "big"
-  showTableOfContents = true
-  showReadingProgress = true
-  showPagination = true
-  showRelatedContent = true
-  relatedContentLimit = 3
-  sharingLinks = ["linkedin", "facebook", "whatsapp", "email"]
-  # Category badge under the date on posts and on the blog cards. Tags are hidden there (showTags = false);
-  # on a post they show in the right-hand column instead (layouts/_default/single.html).
-  showTaxonomies = true
-  showTags = false
-
-[list]
-  showBreadcrumbs = true
-  groupByYear = false
-  # Blog index as a grid of cards with the feature image and summary
-  cardView = true
-  showSummary = true
-  featureImageHover = true
-
-# /categories/ and /tags/ overview pages
-[taxonomy]
-  showTermCount = true
-  showBreadcrumbs = true
-
-# A single category or tag page, e.g. /categories/seo-geo/
-[term]
-  showBreadcrumbs = true
-  groupByYear = false
-  cardView = true
-
-# -- The Island Monkeys: contact details (used by the footer) --
+# -- The Island Monkeys: contact details (CTA band, footer, schema) --
 [contact]
   email = "info@theislandmonkeys.com"
   phone = "+63 999 559 1284"
   whatsapp = "+1 858 848 6908"
-  location = "Dumaguete City, Philippines"
 
-# -- Local SEO: LocalBusiness structured data (layouts/partials/extend-head-uncached.html) --
+# -- Local SEO: LocalBusiness structured data (layouts/_partials/local-business.html) --
 [seo]
   addressLocality = "Dumaguete City"
   addressRegion = "Negros Oriental"

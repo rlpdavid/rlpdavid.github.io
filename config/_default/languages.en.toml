@@ -8,9 +8,8 @@ title = "The Island Monkeys"
   isoCode = "en"
   rtl = false
   dateFormat = "2 January 2006"
-  # Logos live in assets/img/. "dark" = black lettering (light theme), "light" = white lettering (dark theme)
+  # Logo in assets/img/ (black lettering). logo-light-islandmonkeys.png (white lettering) is kept for dark backgrounds.
   logo = "img/logo-dark-islandmonkeys.png"
-  secondaryLogo = "img/logo-light-islandmonkeys.png"
   description = "Web design, SEO & digital marketing agency for local businesses in Dumaguete, Dauin, Bohol, Cebu and Davao. WordPress, Shopify and Google Ads experts."
   # Used in the meta keywords tag and the WebSite schema (Google itself ignores meta keywords)
   keywords = [

@@ -1,5 +1,6 @@
 # -- Main Menu --
 # One-page site: links point at section anchors on the home page.
+# The blue "Get in touch" button in the header is separate and always links to /#contact.
 
 [[main]]
   name = "About"
@@ -25,11 +26,6 @@
   name = "Why Us"
   url = "/#why-us"
   weight = 50
-
-[[main]]
-  name = "Contact"
-  url = "/#contact"
-  weight = 60
 
 [[main]]
   name = "Blog"

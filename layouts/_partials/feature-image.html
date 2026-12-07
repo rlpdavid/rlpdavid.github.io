@@ -1,0 +1,8 @@
+{{- /* Returns a post's feature image resource (or nothing):
+       `featureimage` front matter, else an image named *feature*, *cover* or *thumbnail*. */ -}}
+{{- $img := "" -}}
+{{- with .Params.featureimage -}}{{- $img = $.Resources.Get . -}}{{- end -}}
+{{- if not $img -}}
+  {{- $img = .Resources.GetMatch "*feature*" | default (.Resources.GetMatch "*cover*") | default (.Resources.GetMatch "*thumbnail*") -}}
+{{- end -}}
+{{- return $img -}}

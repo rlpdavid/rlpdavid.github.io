@@ -1,0 +1,13 @@
+{{/* Visible FAQ for a blog post, from the post's `faq` front matter (question/answer pairs).
+     Each question is a collapsible <details> item (no JavaScript; Google still reads collapsed answers).
+     The same list feeds the FAQPage schema (layouts/_partials/blog-schema.html), so page and schema always match. */}}
+{{ with .Page.Params.faq }}
+  <div class="faq">
+    {{ range . }}
+      <details>
+        <summary>{{ .question }}</summary>
+        <p>{{ .answer }}</p>
+      </details>
+    {{ end }}
+  </div>
+{{ end }}

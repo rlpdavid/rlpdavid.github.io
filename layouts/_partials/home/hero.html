@@ -1,0 +1,40 @@
+{{ $h := .Params.hero }}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+      <div class="hero-actions">
+        {{ with $h.primary }}<a class="btn btn-primary" href="{{ .url }}">{{ .text }}</a>{{ end }}
+        {{ with $h.secondary }}<a class="link-arrow" href="{{ .url }}">{{ .text }} {{ partial "icon.html" "arrow-right" }}</a>{{ end }}
+      </div>
+    </div>
+    <div class="hero-media">
+      {{ with and $h.image (resources.Get $h.image) }}
+        {{ $src := . }}
+        {{/* Optional trims for images with lots of empty space around the subject:
+             crop    = "WIDTHxHEIGHT"     centre crop
+             cropBox = "x,y,width,height" exact box in original pixels (top-left corner at x,y) */}}
+        {{ with $h.crop }}{{ $src = $src.Crop (printf "%s Center" .) }}{{ end }}
+        {{ with $h.cropBox }}
+          {{ $b := apply (split . ",") "int" "." }}
+          {{ $src = $src.Crop (printf "%dx%d TopLeft" (add (index $b 0) (index $b 2)) (add (index $b 1) (index $b 3))) }}
+          {{ $src = $src.Crop (printf "%dx%d BottomRight" (index $b 2) (index $b 3)) }}
+        {{ end }}
+        {{/* Web versions are generated from the full-quality original (never upscaled, no sharpening):
+             800px, 1200px and 1600px wide WebP; the browser picks the one that suits the screen. */}}
+        {{ $sizes := slice }}
+        {{ range slice 800 1200 1600 }}{{ if le . $src.Width }}{{ $sizes = $sizes | append . }}{{ end }}{{ end }}
+        {{ if not $sizes }}{{ $sizes = slice $src.Width }}{{ end }}
+        {{ $set := slice }}
+        {{ range $sizes }}{{ $set = $set | append ($src.Resize (printf "%dx webp q90 Lanczos" .)) }}{{ end }}
+        {{ $large := index $set (sub (len $set) 1) }}
+        {{ $mid := index $set (cond (gt (len $set) 1) 1 0) }}
+        <img src="{{ $mid.RelPermalink }}" srcset="{{ range $i, $e := $set }}{{ if $i }}, {{ end }}{{ $e.RelPermalink }} {{ $e.Width }}w{{ end }}"
+          sizes="(min-width: 1024px) 40vw, 100vw" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $h.imageAlt }}" fetchpriority="high">
+      {{ else }}
+        {{ partial "placeholder.html" (dict "label" "Hero image") }}
+      {{ end }}
+    </div>
+  </div>
+</section>

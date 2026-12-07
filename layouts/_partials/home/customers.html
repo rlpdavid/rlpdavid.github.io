@@ -1,0 +1,26 @@
+{{ $d := .data }}
+<section class="section" id="{{ $d.id }}" aria-labelledby="{{ $d.id }}-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="{{ $d.id }}-title">{{ $d.title }}</h2>
+      {{ with $d.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+    </div>
+    <ul class="client-grid carousel">
+      {{ range $d.items }}
+        {{ $it := . }}
+        <li class="reveal-color">
+          {{ if .url }}<a class="client" href="{{ .url }}" target="_blank" rel="noopener">{{ else }}<div class="client">{{ end }}
+            {{ with and .image (resources.Get .image) }}
+              {{ $img := .Fill (printf "800x500 webp q85 %s" ($it.anchor | default "Top")) }}
+              <span class="media"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Homepage of the {{ $it.name }} website" loading="lazy" decoding="async"></span>
+            {{ else }}
+              {{ partial "placeholder.html" (dict "label" "Screenshot") }}
+            {{ end }}
+            <span class="client-name">{{ .name }}</span>
+            {{ with .industry }}<span class="client-industry">{{ . }}</span>{{ end }}
+          {{ if .url }}</a>{{ else }}</div>{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

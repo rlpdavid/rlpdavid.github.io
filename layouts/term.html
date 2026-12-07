@@ -1,0 +1,28 @@
+{{/* One category or tag, e.g. /categories/technical-seo/ */}}
+{{ define "main" }}
+  {{ $pag := .Paginate .Pages.ByDate.Reverse }}
+  {{ $isCategory := eq .Data.Plural "categories" }}
+  <div class="container">
+    <header class="page-head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a></li>
+          <li aria-hidden="true">{{ partial "icon.html" "chevron-right" }}</li>
+          <li><a href="{{ .Parent.RelPermalink }}">{{ cond $isCategory "Categories" "Tags" }}</a></li>
+        </ol>
+      </nav>
+      <h1 style="margin-top: var(--space-2)">{{ .Title }}</h1>
+      <p class="lead">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "article" "articles" }} {{ cond $isCategory "in this category" "with this tag" }}.</p>
+    </header>
+    <div class="list-head">
+      <h2>{{ cond $isCategory "Articles" "Tagged articles" }}</h2>
+      {{ if $isCategory }}{{ partial "category-filter.html" (dict "current" .) }}{{ end }}
+    </div>
+    <div class="card-grid">
+      {{ range $pag.Pages }}{{ partial "article-card.html" (dict "page" .) }}{{ end }}
+    </div>
+    {{ partial "pagination.html" $pag }}
+  </div>
+  <div class="section"></div>
+  {{ partial "contact-cta.html" . }}
+{{ end }}

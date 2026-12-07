@@ -1,0 +1,15 @@
+{{- /* Category links for the blog list: "All" plus every category with its post count.
+       Usage: partial "category-filter.html" (dict "current" .) */ -}}
+{{ $current := .current }}
+{{ with site.Taxonomies.categories }}
+  <nav aria-label="Filter by category">
+    <ul class="pills">
+      {{ with site.GetPage "/blog" }}
+        <li><a class="pill" href="{{ .RelPermalink }}"{{ if eq $current.Section "blog" }} aria-current="page"{{ end }}>All</a></li>
+      {{ end }}
+      {{ range .ByCount }}
+        <li><a class="pill" href="{{ .Page.RelPermalink }}"{{ if eq .Page $current }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}<span class="pill-count">{{ .Count }}</span></a></li>
+      {{ end }}
+    </ul>
+  </nav>
+{{ end }}

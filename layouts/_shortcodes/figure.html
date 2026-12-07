@@ -1,0 +1,23 @@
+{{- /* Image with optional caption. Usage: {{< figure src="image.jpg" alt="..." caption="..." >}}
+       src is a file in the post's folder (resized automatically), in assets/, or a full URL. */ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $caption := .Get "caption" -}}
+{{- $href := .Get "href" -}}
+{{- $res := .Page.Resources.Get $src | default (resources.Get $src) -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with $href }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end -}}
+  {{- if and $res (ne $res.MediaType.SubType "svg") -}}
+    {{- $w := cond (gt $res.Width 1440) 1440 $res.Width -}}
+    {{- $large := $res.Resize (printf "%dx webp q85" $w) -}}
+    {{- $small := $res.Resize (printf "%dx webp q80" (cond (gt $w 720) 720 $w)) -}}
+    <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+      sizes="(min-width: 800px) 720px, 100vw" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- else if $res -}}
+    <img src="{{ $res.RelPermalink }}" alt="{{ $alt }}" loading="lazy">
+  {{- else -}}
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{- end -}}
+  {{- if $href }}</a>{{ end -}}
+  {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
+</figure>

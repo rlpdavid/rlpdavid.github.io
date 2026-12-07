@@ -1,0 +1,19 @@
+{{/* One-page home. Section content comes from the front matter of content/_index.md.
+     Section order: hero, about, philosophy, services, industries, customers, why us, technology, blog, contact.
+     Hero + About form the first screen (.first-fold): About is pushed to the bottom edge of the window. */}}
+{{ define "main" }}
+  <div class="first-fold">
+    {{ partial "home/hero.html" . }}
+    {{ with .Params.about }}{{ if not .hidden }}{{ partial "home/about.html" (dict "page" $ "data" .) }}{{ end }}{{ end }}
+  </div>
+  <div class="home-sections">
+  {{ range slice "philosophy" "services" "industries" "customers" "why-us" "technology" "blog" }}
+    {{ $key := cond (eq . "why-us") "whyUs" . }}
+    {{ $data := index $.Params $key }}
+    {{ if and $data (not $data.hidden) }}
+      {{ partial (printf "home/%s.html" .) (dict "page" $ "data" $data) }}
+    {{ end }}
+  {{ end }}
+  </div>
+  {{ partial "contact-cta.html" . }}
+{{ end }}

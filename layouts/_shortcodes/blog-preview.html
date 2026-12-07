@@ -1,0 +1,4 @@
+{{/* Latest 3 blog posts as cards (the home page renders these itself; available for other pages). */}}
+<div class="card-grid">
+  {{ range first 3 (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ partial "article-card.html" (dict "page" .) }}{{ end }}
+</div>

@@ -1,0 +1,11 @@
+{{- /* Closing call to action (#contact): heading, text, email button and location. Contact icons are in the footer. Text from [cta] and [contact] in params.toml. */ -}}
+{{ $cta := site.Params.cta }}
+{{ $c := site.Params.contact }}
+<section class="cta" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 id="contact-title">{{ $cta.title }}</h2>
+    {{ with $cta.text }}<p class="cta-text">{{ . }}</p>{{ end }}
+    {{ with $c.email }}<a class="btn btn-primary" href="mailto:{{ . }}">{{ $cta.button | default "Get in touch" }}</a>{{ end }}
+    {{ with $c.location }}<p class="cta-location">{{ partial "icon.html" "location-dot" }}<span>{{ . }}</span></p>{{ end }}
+  </div>
+</section>

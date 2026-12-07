@@ -1,0 +1,4 @@
+{{- /* Inline SVG icon from assets/icons/<name>.svg. Usage: partial "icon.html" "search" */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+  {{- .Content | safeHTML -}}
+{{- end -}}

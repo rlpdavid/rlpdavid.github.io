@@ -53,6 +53,7 @@ faq:
     answer: "Unlike a standard 404 Not Found error, an HTTP 410 Gone status code tells Google search crawlers that the requested URL has been deliberately and permanently deleted, significantly accelerating the de-indexing process in search results."
 # Banner image (page header, blog cards, schema image) and social-share image
 featureimage: "japanese_hacked_website.jpg"
+featureimagealt: "A hacked website flooded with thousands of fake Japanese shopping pages"
 images: ["japanese_hacked_website.jpg"]
 featureimagecaption: "A hacked website flooded with thousands of fake Japanese shopping pages."
 ---

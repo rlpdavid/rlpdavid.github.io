@@ -1,0 +1,48 @@
+/* Design tokens: colours, type, spacing. Change the look here first. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  /* Green-white palette: #ffffff #d0ded8 #85aa9b #588b76 #18392b */
+  --green-50: #e8efec;   /* tint between white and #d0ded8 */
+  --green-100: #d0ded8;
+  --green-300: #85aa9b;
+  --green-500: #588b76;
+  --green-900: #18392b;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: var(--green-900);
+  --color-muted: #3f6b5a;   /* darker than #588b76 so body text passes WCAG AA (6:1) */
+  --color-subtle: #4d7a68;  /* 4.9:1 on white */
+  --color-border: var(--green-100);
+  --color-control: var(--green-500);
+  --color-placeholder: var(--green-50);
+  --color-accent: var(--green-900);
+  --color-accent-hover: #24503d;
+  --color-focus: var(--green-900);
+
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 4px;
+
+  --space-1: 0.5rem;  --space-2: 1rem;   --space-3: 1.5rem; --space-4: 2rem;
+  --space-5: 2.5rem;  --space-6: 3rem;   --space-7: 3.5rem; --space-8: 4rem;
+  --space-10: 5rem;   --space-12: 6rem;  --space-14: 7rem;
+
+  --container: 80rem;      /* 1280px */
+  --container-narrow: 70rem; /* 1120px: article header */
+  --reading: 45rem;        /* 720px: article body */
+  --gutter: 1.5rem;
+  --section-space: 3rem;
+  --header-height: 4rem;
+}
+
+@media (max-width: 375px) { :root { --gutter: 1rem; } }
+@media (min-width: 768px) { :root { --gutter: 2rem; --section-space: 4rem; } }
+@media (min-width: 1024px) { :root { --gutter: 3rem; --section-space: 6rem; --header-height: 5rem; } }

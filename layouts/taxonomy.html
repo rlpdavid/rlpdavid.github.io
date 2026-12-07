@@ -1,0 +1,18 @@
+{{/* All categories (/categories/) or all tags (/tags/) */}}
+{{ define "main" }}
+  <div class="container-narrow">
+    <header class="page-head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a></li></ol>
+      </nav>
+      <h1 style="margin-top: var(--space-2)">{{ .Title }}</h1>
+    </header>
+    <ul class="term-list">
+      {{ range .Data.Terms.Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.LinkTitle }}</span><span class="count">{{ .Count }}</span></a></li>
+      {{ end }}
+    </ul>
+  </div>
+  <div class="section"></div>
+  {{ partial "contact-cta.html" . }}
+{{ end }}

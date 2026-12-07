@@ -1,11 +1,10 @@
 # The Island Monkeys – Website
 
-The one-page company website for **The Island Monkeys**, a website and IT services agency in
-Dumaguete City, Philippines.
+Company website and blog for **The Island Monkeys**, a web design, SEO and digital marketing agency
+in Dumaguete City, Philippines, serving businesses across the Visayas.
 
 - **Live site:** https://theislandmonkeys.com
-- **Built with:** [Hugo](https://gohugo.io) (static site generator) and the
-  [Blowfish](https://blowfish.page) theme (v3.9.0), using the `ocean` colour scheme, on Hugo 0.167.0 extended
+- **Built with:** [Hugo](https://gohugo.io) 0.167.0 extended. No theme: every template, style and script is in this repo.
 - **Hosted on:** GitHub Pages, from the repo `rlpdavid/rlpdavid.github.io`
 - **Edited on:** a Proxmox LXC container (`hugo-local`, 192.168.1.45) in `/var/www/islandmonkeys`
 
@@ -14,15 +13,15 @@ Dumaguete City, Philippines.
 ## Contents
 
 1. [How it works](#how-it-works)
-2. [Page layout](#page-layout)
-3. [Project structure](#project-structure)
-4. [Editing content](#editing-content)
-5. [Preview locally](#preview-locally)
-6. [Publishing (going live)](#publishing-going-live)
-7. [Customers section](#customers-section)
-8. [Blog](#blog-1)
-9. [Changing the look](#changing-the-look)
-10. [Updating the theme or Hugo](#updating-the-theme-or-hugo)
+2. [Project structure](#project-structure)
+3. [Editing the home page](#editing-the-home-page)
+4. [Site-wide settings](#site-wide-settings)
+5. [Blog](#blog)
+6. [Images](#images)
+7. [Changing the look](#changing-the-look)
+8. [SEO](#seo)
+9. [Preview locally](#preview-locally)
+10. [Publishing (going live)](#publishing-going-live)
 11. [Editing with VS Code](#editing-with-vs-code)
 12. [Server notes](#server-notes)
 13. [Troubleshooting](#troubleshooting)
@@ -35,154 +34,172 @@ Dumaguete City, Philippines.
 Edit files  ──►  Preview locally (hugo server)  ──►  git push to main  ──►  GitHub Actions builds  ──►  Live on theislandmonkeys.com
 ```
 
-- The site is a set of text files (Markdown and config). Hugo turns them into a static HTML site.
-- **Every push to the `main` branch goes live automatically** through
-  `.github/workflows/deploy.yml`. Always check the local preview before pushing.
-
----
-
-## Page layout
-
-The home page is one long page, and the menu links jump to each section. The section order is
-modelled on [insightcreative.com](https://insightcreative.com/).
-
-| # | Section | Menu link | What it shows |
-|---|---|---|---|
-| 1 | **Hero** | – | Landing-style hero (modelled on Blowfish v3's Landing layout): logo, large headline "Elevating Your Digital Real Estate", summary and two buttons rise in one after another over an animated backdrop that fades out on scroll |
-| 2 | **About Us** | `#about` | Full-width tinted band: company overview and 3 philosophy cards (Foundation, Upkeep & Security, Roads & Signage) |
-| 3 | **Core Services & Tech Stack** | `#services` | 3 service cards and a row of technology tags |
-| 4 | **Industry Specializations** | `#industries` | Luxury Hospitality & Resorts, Global E-Commerce |
-| 5 | **Our Customers** | `#customers` | 4 project tiles (**placeholders**, see [Customers section](#customers-section)) |
-| 6 | **Why Us** | `#why-us` | "The Active Practitioner Edge" highlight panel |
-| 7 | **From the Blog** | – | 3 newest blog posts ("Coming soon" cards if none) |
-| 8 | **Contact band** | `#contact` | Full-width blue call-to-action with email, phone, WhatsApp, location |
-| 9 | **Footer** | – | Copyright, light/dark switch, scroll-to-top. A 3-column block (contact, menu, services) can be switched on with `showColumns` in `params.toml` |
-
-Copy source: the company Google Doc (overview, philosophy, industries, services, "Active
-Practitioner Edge").
+- The site is a set of text files (Markdown, TOML config, HTML templates, CSS). Hugo turns them into a static site.
+- **Every push to the `main` branch goes live automatically** through `.github/workflows/deploy.yml`.
+  Always check the local preview before pushing.
 
 ---
 
 ## Project structure
 
 ```
-islandmonkeys/
-├── content/
-│   ├── _index.md                  ← ALL home page text (edit this most)
-│   └── blog/_index.md             ← Blog page (posts in content/blog/<post>/)
-├── config/_default/
-│   ├── hugo.toml                  ← Site URL, theme, build options
-│   ├── languages.en.toml          ← Site title, SEO description, tagline
-│   ├── params.toml                ← Theme options, colour scheme, contact details, footer services
-│   ├── menus.en.toml              ← Top menu links
-│   └── markup.toml                ← Markdown settings (from Blowfish)
-├── layouts/
-│   ├── partials/home/custom.html  ← One-page home layout (Landing-style hero + sections)
-│   ├── partials/footer.html       ← Blowfish v3 footer + optional 3-column block
-│   ├── partials/header/basic.html ← Blowfish v3 header + dark-mode logo (v3 dropped secondaryLogo)
-│   ├── partials/extend-footer.html← Dark-mode animated page backdrop
-│   ├── partials/favicons.html     ← Favicons generated from assets/img/favicon.jpg
-│   └── shortcodes/
-│       ├── customer.html          ← {{< customer >}} project tile
-│       ├── blog-preview.html      ← {{< blog-preview >}} latest posts / "coming soon"
-│       └── blog-categories.html   ← {{< blog-categories >}} category pills on /blog/
-├── assets/
-│   ├── css/custom.css             ← All site-specific styling (classes start with im-)
-│   └── img/
-│       ├── customer-placeholder.svg
-│       └── customers/             ← Put customer images here
-├── static/
-│   └── CNAME                      ← Custom domain for GitHub Pages (theislandmonkeys.com)
-├── themes/blowfish/               ← Blowfish theme (git submodule, do not edit)
-├── .github/workflows/deploy.yml   ← Build and deploy to GitHub Pages
-└── README.md
+assets/
+├── css/              styles, combined into one file in this order:
+│                     tokens (colours, spacing) · base · layout · components · home · blog · prose · chroma
+├── js/               menu.js (mobile menu) · toc.js (blog "On this page" highlight) · carousel.js (mobile carousels)
+├── icons/            UI icons (SVG); icons/brands/ = technology logos for the home page (see its README.txt)
+└── img/              home page images (hero, industries, customers/, logos, favicon)
+config/_default/
+├── hugo.toml         site settings, taxonomies, sitemap, Google Analytics ID
+├── params.toml       contact details, call-to-action text, footer, blog options, local SEO
+├── menus.en.toml     header menu
+└── languages.en.toml site title, locale
+content/
+├── _index.md         ALL home page text (front matter, one block per section)
+└── blog/             blog list page (_index.md) + one folder per post
+layouts/
+├── baseof.html       page shell (head, header, main, footer)
+├── home.html         home page: hero + About (first screen), then the sections in order
+├── page.html         blog post
+├── section.html      blog list · taxonomy.html / term.html = category & tag pages
+├── _partials/        header, footer, head (meta/CSS/JS), schema, cards, home/ = one file per home section
+└── _shortcodes/      lead, alert, figure, faq, icon, … (used inside posts)
+static/               fonts, CNAME (custom domain), favicons
 ```
-
-`public/` and `resources/` are generated by Hugo and ignored by git.
-
-**Rule of thumb:** never edit files inside `themes/blowfish/`. To change something from the theme,
-copy the file into the same path under the project's own `layouts/` or `assets/` folders, and edit
-that copy. Hugo uses your copy instead of the theme's. This is how `layouts/partials/footer.html`
-works.
 
 ---
 
-## Editing content
+## Editing the home page
 
-### Page text: `content/_index.md`
+All home page text lives in the front matter of **`content/_index.md`**, one block per section:
+`hero`, `about`, `philosophy`, `services`, `industries`, `customers`, `whyUs`, `technology`, `blog`.
+Each block has comments explaining its fields. Text fields accept Markdown (`**bold**`, `[links](/blog/)`).
 
-- **Hero:** the front matter at the top of the file: `title` (headline), `description` (summary, also
-  the Google meta description), `actions` (buttons; `primary: true` = filled, otherwise outline),
-  `heroLogoLight` (logo in light mode) and `heroLogo` (logo in dark mode). Remove both logo lines
-  to show the `eyebrow` text instead.
-- **Sections:** each section starts with a heading such as `## Core Services & Tech Stack {#services}`.
-  The `{#services}` part is the anchor that the menu links to. **Keep the anchors** unless you also
-  update `menus.en.toml`.
-- **Cards:** these are HTML blocks such as `<div class="im-card">`. Change the text between the tags,
-  but keep the tags, classes and `{{< icon "..." >}}` codes.
-- **Icons:** `{{< icon "shield" >}}`. The available names are the files in `themes/blowfish/assets/icons/`
-  (e.g. `code`, `search`, `envelope`, `star`, `tag`, `globe`, `lightbulb`, `shield`, `phone`, `whatsapp`).
+- **Hide a section:** add `hidden: true` under it.
+- **Order of sections:** `layouts/home.html`.
+- **First screen:** the hero and About together fill the first screen on laptops and desktops
+  (About sits just above the bottom edge). On phones the hero image is hidden so About is reached quickly.
+- **Industries:** `image` + `imageAlt` per industry. Images show in greyscale and turn to colour on hover.
+- **Customers:** `name`, `industry`, `url`, `image` (a homepage screenshot in `assets/img/customers/`) and
+  optional `anchor` (which part of the screenshot to keep, default `Top`).
+- **Technology:** each item is `name` + optional `logo` (a file name in `assets/icons/brands/`, without extension).
+  SVG logos take the site colour automatically; PNG/JPG/WebP logos are greyed and turn to colour on hover.
+  Items without a logo show their name as text. The strip scrolls automatically (it stays still for visitors
+  whose device has "reduce motion" turned on).
+- **From the Blog:** shows the newest posts automatically (`count`, default 3).
+- **On phones** the Customers and From the Blog sections become swipeable carousels with dots.
 
-### Hiding a section
+---
 
-Wrap it in the `hide` tag. Nothing inside is published, and you can unhide it by deleting the two lines:
+## Site-wide settings
+
+In `config/_default/params.toml`:
+
+| Setting | Used for |
+|---|---|
+| `[contact]` email, phone, whatsapp | Footer icon links (mailto / tel / wa.me), the CTA button, and the LocalBusiness schema. The numbers are not shown as text anywhere |
+| `[cta]` | The closing "See how we can help you" band on every page |
+| `[footer] services` | Services list in the footer |
+| `[article]` | Blog post options: contents box (`tocMinSections`), related posts, share links |
+| `[seo]` | Address, areas served and services in the LocalBusiness schema |
+| `[verification] google` | Google Search Console HTML-tag verification code |
+
+Header menu: `config/_default/menus.en.toml`. Site title: `config/_default/languages.en.toml`.
+
+---
+
+## Blog
+
+The blog is at `/blog/`. Posts are folders:
 
 ```
-{{< hide >}}
-## From the Blog {#blog}
-…
-{{< /hide >}}
+content/blog/
+├── _index.md               the Blog page itself (title, intro)
+└── my-post-slug/           one folder = one post; the folder name is the URL (/blog/my-post-slug/)
+    ├── index.md            the post text + settings at the top
+    └── my-image.jpg        images used by the post
 ```
 
-Don't use an HTML comment (`<!-- … -->`) for this: icons contain their own comments, which end
-yours early and break the rest of the page. Also comment out the section's menu entry in
-`config/_default/menus.en.toml`.
+`demo-post` is a **template** with `draft: true`: it only shows in the local preview (`hugo server -D`)
+and is never published. Keep it for copying.
 
-### Contact details
+### Adding a post
 
-They are stored in **two places**. Update both if they change:
+1. Copy `content/blog/demo-post/` to `content/blog/<your-post-slug>/` (lowercase, hyphens).
+2. In `index.md`, set `title`, `date`, `summary`, `description`, `categories`, `tags`, and `draft: false`.
+3. Header image: set `featureimage: "name.jpg"`, `images: ["name.jpg"]` (social-share image) and
+   `featureimagealt` (one sentence describing what the image shows; used on the post and on blog cards).
+   Optional `featureimagecaption` shows under the header image. Recommended size 1200x630 or larger.
+4. Write the article in Markdown. Images inside the article: `{{</* figure src="file.jpg" alt="…" caption="…" */>}}`.
+5. Check it in the local preview, then push.
 
-1. `content/_index.md`, the contact band at the bottom
-2. `config/_default/params.toml`, under `[contact]` (used by the footer)
+### On a post
 
-Current details:
-- info@theislandmonkeys.com
-- +63 999 559 1284
-- WhatsApp +1 858 848 6908
-- Dumaguete City, Philippines
+- **"On this page"** contents list appears when a post has 4 or more `##` sections. On wide screens it is a
+  sticky column to the right of the article and highlights the section being read; on smaller screens it is a
+  collapsible box above the article.
+- **Related posts** (by shared tags/categories) and share links appear at the end.
+- **Shortcodes:** `lead` (intro paragraph), `alert` (tip box), `figure`, `faq`, `icon`.
 
-### Menu: `config/_default/menus.en.toml`
+### Categories and tags
 
-Each `[[main]]` entry has a `name`, a `url` (e.g. `/#customers`) and a `weight` (its position in the
-order). The footer "Menu" column uses the same list automatically.
+- **Category** = the main topic, one per post. **Tags** = specific keywords, 2-5 per post.
+- They are free text; a new name creates its own page (`/categories/<name>/`, `/tags/<name>/`).
+  Use the same spelling every time. These pages are live but left out of the sitemap.
 
-### Footer services list
+### SEO fields for posts
 
-The `services` list under `[footer]` in `config/_default/params.toml`.
+See `content/blog/website-fake-pages-overnight/index.md` for a full example.
 
-### SEO / site title
+| Front matter | Effect |
+|---|---|
+| `seo_title` | Replaces the browser/Google title (otherwise "Title · The Island Monkeys"). Keep it ≤ 60 characters |
+| `summary` | Meta description (Google snippet) and blog card text. Aim for 140–155 characters |
+| `description` | Intro line under the post title; also the meta description when there is no `summary` |
+| `keywords`, `about`, `breadcrumb` | Go into the post's schema.org graph |
+| `faq` (question/answer list) | FAQPage schema; show it on the page with `{{</* faq */>}}` (schema must match visible content) |
+| `focus_keyphrase`, `keyphrase_synonyms` | Notes only, not output |
 
-`config/_default/languages.en.toml`: `title`, `description` (shown by search engines) and
-`author.headline` (the footer tagline).
+The author is not shown anywhere.
+
+---
+
+## Images
+
+Hugo resizes and converts images to WebP at build time, so upload good-quality originals and never
+pre-shrink them.
+
+| Image | Recommended original |
+|---|---|
+| Hero (`assets/img/hero.jpg`) | At least 1600 px wide, JPG. Never cropped; served at 800/1200/1600 px |
+| Industries | About 1900 px wide, wide strip, JPG |
+| Customers screenshots | At least 1600 px wide, top of the homepage visible |
+| Blog header image | 1200x630 or larger, JPG |
+| Technology logos | SVG preferred; otherwise a square PNG/WebP at least 128 px tall |
+
+Every meaningful image needs alt text: `imageAlt` (home page), `featureimagealt` (post header) or
+`alt="…"` in `figure`. Use `alt=""` only for purely decorative images.
+
+---
+
+## Changing the look
+
+- **Colours, spacing, fonts:** `assets/css/tokens.css`. The palette is five greens
+  (`--green-50` … `--green-900`) plus white; all other colours refer to these.
+- **Home page sections:** `assets/css/home.css`. **Blog:** `assets/css/blog.css`. **Article text:** `assets/css/prose.css`.
+- **Font:** Inter, self-hosted in `static/fonts/`.
+- There is no dark mode.
 
 ---
 
 ## SEO
 
-| What | Where |
-|---|---|
-| Google headline / browser tab (home) | `seoTitle` in `content/_index.md` (needs our `layouts/partials/head.html` override) |
-| Google snippet (meta description) | `summary` in `content/_index.md` (the hero shows `description` instead) |
-| Site description (fallback + WebSite schema) | `description` in `config/_default/languages.en.toml` |
-| Keywords (meta tag + schema; Google ignores the meta tag) | `keywords` in `config/_default/languages.en.toml` |
-| Local business data for Google (address, areas served, services) | `[seo]` and `[contact]` in `config/_default/params.toml`, output by `layouts/partials/extend-head-uncached.html` |
-| Google Search Console verification | `[verification] google` in `config/_default/params.toml` |
-
-Service areas: **Dumaguete, Dauin, Bohol, Cebu and Davao**. They also appear as visible text in the
-About section and the contact band, which matters more to Google than any meta tag.
-
-After a deploy, check the structured data with https://search.google.com/test/rich-results and
-submit `https://theislandmonkeys.com/sitemap.xml` in Search Console.
+- **Titles:** home page `seoTitle` in `content/_index.md` (also used as the social-share title);
+  posts `seo_title`.
+- **Structured data:** Organization/WebSite on every page, LocalBusiness on the home page,
+  BlogPosting graph on posts (`layouts/_partials/schema.html`, `blog-schema.html`, `local-business.html`).
+- **Sitemap:** `/sitemap.xml` lists the home page, the blog page and the posts only.
+- **Google Analytics 4:** only included in production builds (ID in `hugo.toml`).
 
 ---
 
@@ -195,7 +212,7 @@ hugo server --bind 0.0.0.0
 ```
 
 Open **http://192.168.1.45:1313/** (or the Tailscale address http://100.76.139.98:1313/). The page
-reloads every time you save a file. Stop the server with `Ctrl+C`.
+reloads every time you save a file. Stop the server with `Ctrl+C`. Add `-D` to also show drafts.
 
 To do a full production build and check it for errors:
 
@@ -219,172 +236,9 @@ git push origin main
 
 Then watch the build under **GitHub → repo → Actions**. When it shows green, the site is live.
 
-**One-time GitHub setup (custom domain):**
-1. Go to repo **Settings → Pages**. Set Source = **GitHub Actions** and Custom domain = `theislandmonkeys.com`,
-   then tick **Enforce HTTPS** once it becomes available.
-2. At your DNS provider, do one of the following:
-   - point `theislandmonkeys.com` at the GitHub Pages A records:
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - or use an ALIAS/ANAME record to `rlpdavid.github.io`
-3. Add a `CNAME` record for `www` pointing to `rlpdavid.github.io`.
-
----
-
-## Customers section
-
-The four tiles are **placeholders**. Each tile is one line in `content/_index.md`:
-
-```
-{{< customer name="Resort Name" industry="Luxury Resort" image="img/customers/resort.jpg" url="https://resort.com" >}}What we did and the result.{{< /customer >}}
-```
-
-| Option | Required | Notes |
-|---|---|---|
-| `name` | yes | Client name, shown on the image |
-| `industry` | no | Small label above the name |
-| `image` | no | A file in `assets/img/customers/`. It is automatically cropped to 16:10 and compressed. Without it, the blue placeholder is used |
-| `url` | no | Makes the whole tile a link (opens in a new tab) |
-| text between the tags | no | One-line summary under the image |
-
-You can add or remove lines freely. The grid shows 2 tiles per row on desktop and 1 per row on phones.
-
----
-
-## Blog
-
-The blog is at `/blog/` (menu: **Blog**). The home page "From the Blog" section shows the 3 newest posts
-automatically.
-
-### Where posts live
-
-```
-content/blog/
-├── _index.md               the Blog page itself (title, intro, category pills)
-└── demo-post/              one folder = one post; the folder name is the URL (/blog/demo-post/)
-    ├── index.md            the post text + settings at the top
-    └── feature.png         header image (1200x630)
-```
-
-`demo-post` is a **template** with `draft: true`: it only shows in the local preview (`hugo server -D`)
-and is never published. Keep it for copying.
-
-### Adding a post
-
-1. Copy `content/blog/demo-post/` to `content/blog/<your-post-slug>/` (lowercase, hyphens).
-2. In `index.md`, set `title`, `date`, `summary`/`description`, `categories`, `tags`, and `draft: false`.
-3. Replace the placeholder text with the article.
-4. Add a header image whose file name contains `feature` (e.g. `seo-tips-dumaguete-feature.jpg`, 1200x630)
-   and delete `feature.png`. To use a name without "feature", set `featureimage: "name.jpg"` and
-   `images: ["name.jpg"]` in the front matter (the second one is the social-share image).
-5. Check it at http://192.168.1.45:1313/blog/, then push.
-
-### Categories and tags
-
-- **Category** = the main topic, one per post (e.g. "SEO and GEO"; avoid "&", it makes messy URLs). **Tags** = specific keywords, 2-5 per post.
-- They are free text; a new name creates its own page (`/categories/<name>/`, `/tags/<name>/`) listing its posts.
-  Use the same spelling every time.
-- **Blog list / cards** show the category only (tags hidden via `showTags = false`). The Blog page also has a
-  "browse by category" row (`layouts/shortcodes/blog-categories.html`).
-- **On a post**, the category is a badge under the date (theme default), and tags sit in the right-hand column
-  under the table of contents, or after the article on phones: `layouts/partials/post-terms.html`, styles
-  `.im-term*` in `custom.css`, added via the theme override `layouts/_default/single.html` (re-check it after a
-  theme upgrade).
-- Overviews: `/categories/` and `/tags/`.
-- Settings: `[taxonomies]` in `config/_default/hugo.toml`; `showTaxonomies`, `[taxonomy]` and `[term]` in `params.toml`.
-
-### SEO fields for posts (optional)
-
-See `content/blog/website-fake-pages-overnight/index.md` for a full example.
-
-| Front matter | Effect |
-|---|---|
-| `seo_title` | Replaces the browser/Google title (otherwise "Title · The Island Monkeys") |
-| `description` | Meta description (Google snippet) |
-| `keywords`, `about`, `breadcrumb` | Go into the post's schema.org `@graph` |
-| `faq` (question/answer list) | FAQPage schema; show it on the page with `{{</* faq */>}}` (schema must match visible content) |
-| `focus_keyphrase`, `keyphrase_synonyms` | Notes only, not output |
-
-Every blog post gets an Organization / WebSite / WebPage / BreadcrumbList / BlogPosting graph from
-`layouts/partials/blog-schema.html` (via the theme override `layouts/partials/schema.html`). The schema
-image is the post's feature image, when there is one.
-
-### Author
-
-The author box is hidden (`showAuthor = false` under `[article]` in `params.toml`).
-
-### Hiding the blog again
-
-In `content/blog/_index.md`, add the `build:` blocks shown in its comments, wrap the home page section
-in `{{</* hide */>}}`, and comment out the **Blog** menu entry.
-
----
-   title: "Why GEO Matters for Resorts"
-   date: 2026-11-01
-   summary: "One-sentence summary shown on the home page."
-   ---
-   Post text in Markdown…
-   ```
-3. Uncomment the **Blog** entry in `config/_default/menus.en.toml`.
-
-The home page then shows the 3 newest posts and a "View all articles" link automatically.
-
----
-
-## Changing the look
-
-| What | Where |
-|---|---|
-| Colour scheme | `colorScheme` in `params.toml`. Options: `ocean` (current), `autumn`, `avocado`, `bloody`, `blowfish`, `congo`, `fire`, `forest`, `github`, `marvel`, `neon`, `noir`, `one-light`, `princess`, `slate`, `terminal`. |
-| Light/dark default | `defaultAppearance` and `autoSwitchAppearance` in `params.toml` |
-| Header style | `[header] layout` in `params.toml` (`basic`, `fixed`, `fixed-fill`, `fixed-gradient`, `fixed-fill-blur`) |
-| Spacing, cards, bands, footer columns | `assets/css/custom.css` (all custom classes start with `im-`) |
-| Hero layout | `layouts/partials/home/custom.html` (uses Blowfish v3's `landing-rise`, `hero-canvas-fade`, `hero-scroll-fade.js` and `cta-button` pieces) |
-| Animated backdrop | `assets/img/site-background.svg` (+ `site-background-static.svg` for reduced motion): behind the hero in light mode, behind the whole page in dark mode |
-| Blog background | "Blog pages" block at the end of `assets/css/custom.css` (pale blue dot grid; dark mode: plain dark, no animation). Applies to `/blog/`, posts and `/categories/`, `/tags/` pages via a marker in `layouts/partials/extend-head-uncached.html` |
-| Favicon | Put `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png` and `apple-touch-icon.png` in `static/` |
-
-The CSS uses the theme's colour variables (e.g. `rgb(var(--color-primary-600))`), so a colour scheme
-change recolours the custom sections too.
-
-Theme documentation: https://blowfish.page/docs/
-
----
-
-## Updating the theme or Hugo
-
-**Blowfish** is a git submodule pinned to a release tag.
-
-```bash
-cd themes/blowfish
-git fetch --tags
-git checkout v3.XX.X          # pick a release from github.com/nunocoracao/blowfish/releases
-cd ../..
-hugo server --bind 0.0.0.0    # check that nothing broke
-git add themes/blowfish
-```
-
-Check the release notes for the minimum Hugo version.
-
-**Hugo:** the server runs Hugo 0.167.0 extended (`/usr/local/bin/hugo`; the previous 0.154.2 is kept as
-`/usr/local/bin/hugo-0.154.2`). Blowfish v3.9.0 needs Hugo 0.164–0.167. GitHub Actions uses the
-version set in `HUGO_VERSION` in `.github/workflows/deploy.yml`. Keep the two in step.
-
-To upgrade Hugo on the server: download `hugo_extended_<version>_linux-amd64.tar.gz` and
-`hugo_<version>_checksums.txt` from github.com/gohugoio/hugo/releases, check it with
-`grep <tarball> hugo_<version>_checksums.txt | sha256sum -c -`, then extract `hugo` to `/usr/local/bin/`.
-
-**Our overrides of theme files** (`layouts/partials/footer.html`, `layouts/partials/header/basic.html`,
-`layouts/partials/head.html`)
-are copies of the Blowfish originals with small additions. After a theme update, compare them with
-`themes/blowfish/layouts/partials/…` and carry over any upstream changes.
-
-**Fresh clone elsewhere:** the theme must be downloaded too.
-
-```bash
-git clone --recurse-submodules git@github.com:rlpdavid/rlpdavid.github.io.git
-# or, in an existing clone:
-git submodule update --init --recursive
-```
+**GitHub Pages / domain setup (already done):** repo **Settings → Pages** uses Source = **GitHub Actions** and
+custom domain `theislandmonkeys.com` (kept by `static/CNAME`). DNS points the apex at the GitHub Pages
+A records and `www` at `rlpdavid.github.io`.
 
 ---
 
@@ -402,11 +256,9 @@ Avoid VS Code's Git **Sync/Push** buttons unless you mean to publish, because a 
 ## Server notes
 
 - **Container:** Proxmox LXC 109, Debian 12, Intel N100.
-- **Current resources:** 1 core, 2 GB RAM, 7.8 GB disk. This is tight when VS Code Remote-SSH is
-  used. **Recommended:** 2 cores, 4 GB RAM and about 16 GB disk (Proxmox → container → Resources).
-- **No Go is installed.** This is why the theme is a git submodule rather than a Hugo Module.
-- **Removed:** the site originally used the HugoBlox "Landing Page" starter. It was replaced by
-  Blowfish, and all HugoBlox files, sample pages and the npm/Tailwind tooling were removed.
+- **No Go, ImageMagick or Python imaging libraries are installed.** Hugo does all image processing.
+- **History:** the site started on the HugoBlox "Landing Page" starter, moved to the Blowfish theme (v1),
+  and was rebuilt without a theme (v2, December 2026) with the same page URLs.
 
 ---
 
@@ -414,10 +266,9 @@ Avoid VS Code's Git **Sync/Push** buttons unless you mean to publish, because a 
 
 | Problem | Fix |
 |---|---|
-| Site looks unstyled, or the build says it can't find the theme | `git submodule update --init --recursive` |
-| GitHub Action fails at checkout or the theme step | Make sure `themes/blowfish` was committed (`git add themes/blowfish`) |
-| Menu link doesn't scroll to the section | The `{#anchor}` in `_index.md` must match the `url` in `menus.en.toml` |
-| Card layout broken after editing | A `<div>` or `</div>` was probably deleted. Each card block must stay together with no blank lines inside it |
+| Build hangs with no output | Another `hugo server` holds the build lock. Stop it, or build with `hugo --noBuildLock` |
+| Preview shows "Hugo Server: Error" after a save | Read the error; fix the file. If it persists after fixing, restart `hugo server` |
 | Custom domain lost after deploy | Check that `static/CNAME` still contains `theislandmonkeys.com` |
 | Port 1313 already in use | Another `hugo server` is running. Stop it, or use `hugo server --bind 0.0.0.0 -p 1314` |
 | Page changes don't appear | Hard-refresh the browser (Ctrl+F5). If that doesn't help, restart `hugo server` |
+| Logo strip doesn't move | The device has "reduce motion" turned on; this is intentional |

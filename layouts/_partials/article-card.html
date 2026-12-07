@@ -1,0 +1,24 @@
+{{- /* Blog post preview card. Image alt text: `featureimagealt` front matter (empty = decorative). Usage: partial "article-card.html" (dict "page" $p "featured" false "heading" "h3") */ -}}
+{{ $p := .page }}
+{{ $tag := .heading | default "h3" }}
+{{ $img := partial "feature-image.html" $p }}
+<article class="card reveal-color{{ if .featured }} featured{{ end }}">
+  {{ with $img }}
+    {{ $small := .Fill "640x360 webp q80 Center" }}
+    {{ $large := .Fill "1280x720 webp q80 Center" }}
+    <div class="media">
+      <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w"
+        sizes="{{ if $.featured }}(min-width: 1024px) 55vw, 100vw{{ else }}(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw{{ end }}"
+        width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $p.Params.featureimagealt | plainify }}" loading="{{ if $.featured }}eager{{ else }}lazy{{ end }}" decoding="async">
+    </div>
+  {{ else }}
+    <div class="card-placeholder">{{ partial "placeholder.html" (dict "label" "No image") }}</div>
+  {{ end }}
+  <div class="card-body">
+    {{ with $p.GetTerms "categories" }}<p class="card-category">{{ (index . 0).LinkTitle }}</p>{{ end }}
+    {{ printf "<%s class=\"card-title\">" $tag | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $tag | safeHTML }}
+    {{ partial "post-meta.html" $p }}
+    {{ with $p.Summary | default $p.Description }}<p class="card-excerpt">{{ . | plainify | truncate (cond $.featured 240 150) }}</p>{{ end }}
+    <span class="link-arrow" aria-hidden="true">Read article {{ partial "icon.html" "arrow-right" }}</span>
+  </div>
+</article>

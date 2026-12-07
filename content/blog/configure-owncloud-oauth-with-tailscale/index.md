@@ -1,10 +1,12 @@
 ---
 title: "How to Fix ownCloud OAuth Errors Behind a Tailscale Reverse Proxy"
+seo_title: "Fix ownCloud OAuth Errors Behind a Tailscale Reverse Proxy"
 date: 2026-10-29
 draft: false
-summary: "Setting up a private cloud should be straightforward. However, putting ownCloud in a Docker container, routing it through a Tailscale network, and securing it with an Nginx reverse proxy can introduce some brutal OAuth login loops. Here is the complete playbook for getting your ownCloud desktop client successfully syncing on a custom port."
-description: "Fixing the OAuth Errors behind Tailscale Reverse Proxy on your NAS"
+summary: "Fix ownCloud OAuth login loops behind Tailscale and an Nginx reverse proxy: pass the port, trust the proxy in Docker, and roll back the desktop client."
+description: "Fix ownCloud OAuth login loops behind Tailscale and an Nginx reverse proxy: pass the port, trust the proxy in Docker, and roll back the desktop client."
 featureimage: "OwnCloud-Tailscale-Schema3502.jpg"
+featureimagealt: "ownCloud and Docker logos linked to a padlock and the Tailscale logo across a secure mesh network"
 images: ["OwnCloud-Tailscale-Schema3502.jpg"]
 categories: ["Homelab"]
 tags: ["Networking", "Tailscale", "Docker"]

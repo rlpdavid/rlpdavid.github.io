@@ -20,6 +20,8 @@ tags: ["Local SEO", "Google Search", "Dumaguete"]
 # (1200x630). To use a name without "feature", add both lines:
 #   featureimage: "my-image.jpg"
 #   images: ["my-image.jpg"]
+# Describe what the header image shows (used as its alt text on the post and on blog cards)
+featureimagealt: "Describe the header image in one short sentence."
 # Optional caption under the big header image
 featureimagecaption: "Optional caption for the header image."
 ---

@@ -1,0 +1,8 @@
+{{- /* Contact links as icon buttons only: the address and numbers are never shown as text.
+       Values from [contact] in params.toml. Pass a CSS class for the list, e.g. (dict "class" "cta-icons"). */ -}}
+{{ $c := site.Params.contact }}
+<ul class="contact-icons {{ .class }}">
+  {{ with $c.email }}<li><a href="mailto:{{ . }}" aria-label="Email us" title="Email us">{{ partial "icon.html" "envelope" }}</a></li>{{ end }}
+  {{ with $c.phone }}<li><a href="tel:{{ replaceRE `[^0-9+]` "" . }}" aria-label="Call us" title="Call us">{{ partial "icon.html" "phone" }}</a></li>{{ end }}
+  {{ with $c.whatsapp }}<li><a href="https://wa.me/{{ replaceRE `[^0-9]` "" . }}" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" title="Message us on WhatsApp">{{ partial "icon.html" "whatsapp" }}</a></li>{{ end }}
+</ul>

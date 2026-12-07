@@ -1,0 +1,5 @@
+{{- /* Neutral image placeholder. Usage: partial "placeholder.html" (dict "label" "Hero image") */ -}}
+<div class="placeholder" role="img" aria-label="{{ .label | default "Image placeholder" }}">
+  {{ partial "icon.html" "image" }}
+  <span>{{ .label | default "Image placeholder" }}</span>
+</div>

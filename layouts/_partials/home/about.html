@@ -1,0 +1,14 @@
+{{ $d := .data }}
+<section class="section section-ruled section-compact" id="{{ $d.id }}" aria-labelledby="{{ $d.id }}-title">
+  <div class="container">
+    <div class="split">
+      <div>
+        {{ with $d.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+        <h2 id="{{ $d.id }}-title">{{ $d.title }}</h2>
+      </div>
+      <div class="split-body">
+        {{ with $d.text }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>

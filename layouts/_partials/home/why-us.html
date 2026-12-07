@@ -1,0 +1,14 @@
+{{ $d := .data }}
+<section class="section" id="{{ $d.id }}" aria-labelledby="{{ $d.id }}-title">
+  <div class="container">
+    <div class="split split-divided">
+      <div>
+        {{ with $d.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+        <h2 id="{{ $d.id }}-title">{{ $d.title }}</h2>
+      </div>
+      <div class="split-body">
+        {{ range $i, $p := $d.paragraphs }}<p{{ if eq $i 0 }} class="lead"{{ end }}>{{ $p | markdownify }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>

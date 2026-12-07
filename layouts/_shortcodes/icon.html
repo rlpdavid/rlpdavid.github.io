@@ -1,0 +1,7 @@
+{{- /* Inline icon from assets/icons/. Usage: {{< icon "search" >}}. Unknown names render nothing (with a build warning). */ -}}
+{{- $name := .Get 0 -}}
+{{- if resources.Get (printf "icons/%s.svg" $name) -}}
+  <span class="icon-inline">{{ partial "icon.html" $name }}</span>
+{{- else -}}
+  {{- warnf "icon shortcode: no icon %q in assets/icons/ (%s)" $name .Position -}}
+{{- end -}}

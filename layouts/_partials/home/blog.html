@@ -1,0 +1,16 @@
+{{ $d := .data }}
+{{ $posts := first ($d.count | default 3) (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ with $posts }}
+<section class="section" id="{{ $d.id }}" aria-labelledby="{{ $d.id }}-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="{{ $d.id }}-title">{{ $d.title }}</h2>
+      {{ with $d.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+    </div>
+    <div class="card-grid carousel">
+      {{ range . }}{{ partial "article-card.html" (dict "page" .) }}{{ end }}
+    </div>
+    {{ with site.GetPage "/blog" }}<p class="section-link"><a class="link-arrow" href="{{ .RelPermalink }}">View all articles {{ partial "icon.html" "arrow-right" }}</a></p>{{ end }}
+  </div>
+</section>
+{{ end }}

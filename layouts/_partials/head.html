@@ -1,0 +1,76 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  {{ with site.Language.Locale }}<meta http-equiv="content-language" content="{{ . }}">{{ end }}
+  {{/* Marks JavaScript as available before first paint (used by the mobile menu CSS) */}}
+  <script>document.documentElement.classList.add("js")</script>
+
+  {{/* Title: seoTitle (home) or seo_title / seoTitle (any page) replaces the whole title */}}
+  {{ $title := printf "%s · %s" (.Title | plainify) site.Title }}
+  {{ if .IsHome }}
+    {{ $title = .Params.seoTitle | default site.Title }}
+  {{ else if .Params.seo_title | default .Params.seoTitle }}
+    {{ $title = .Params.seo_title | default .Params.seoTitle | plainify }}
+  {{ end }}
+  <title>{{ $title | emojify }}</title>
+  <meta name="title" content="{{ $title | emojify }}">
+
+  {{/* Meta description: summary, then description, then the site description */}}
+  {{ with .Params.summary | default .Params.description | default site.Params.description }}
+    <meta name="description" content="{{ . | plainify }}">
+  {{ end }}
+  {{ with .Params.tags | default site.Params.keywords }}
+    <meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
+  {{ end }}
+  {{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AlternativeOutputFormats }}
+    {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink site.Title | safeHTML }}
+  {{ end }}
+  {{ with site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
+
+  {{/* Social cards (Open Graph, X/Twitter): use the `images` front matter */}}
+  {{/* On the homepage the share title is the SEO title, not the hero headline */}}
+  {{ $og := partial "opengraph.html" . }}
+  {{ $tw := partial "twitter_cards.html" . }}
+  {{ if .IsHome }}
+    {{ $from := .Title | plainify | htmlEscape }}
+    {{ $to := $title | htmlEscape }}
+    {{ $og = replace $og (printf `property="og:title" content="%s"` $from) (printf `property="og:title" content="%s"` $to) }}
+    {{ $tw = replace $tw (printf `name="twitter:title" content="%s"` $from) (printf `name="twitter:title" content="%s"` $to) }}
+  {{ end }}
+  {{ $og | safeHTML }}
+  {{ $tw | safeHTML }}
+
+  {{ with site.Params.verification.google }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+
+  {{/* Font + CSS */}}
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {{ $css := slice }}
+  {{ range slice "tokens" "base" "layout" "components" "home" "blog" "prose" "chroma" }}
+    {{ $css = $css | append (resources.Get (printf "css/%s.css" .)) }}
+  {{ end }}
+  {{ $css = $css | resources.Concat "css/main.css" | minify | fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+  {{ $js := slice (resources.Get "js/menu.js") (resources.Get "js/toc.js") (resources.Get "js/carousel.js") | resources.Concat "js/main.js" | minify | fingerprint "sha512" }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+
+  {{ partialCached "favicons.html" site }}
+  {{ partial "schema.html" . }}
+  {{ partial "local-business.html" . }}
+
+  {{/* Google Analytics 4: production builds only */}}
+  {{ if hugo.IsProduction }}
+    {{ with site.Config.Services.GoogleAnalytics.ID }}
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ . }}');
+      </script>
+    {{ end }}
+  {{ end }}
+</head>

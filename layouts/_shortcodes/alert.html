@@ -1,0 +1,6 @@
+{{- /* Callout box. Usage: {{< alert "lightbulb" >}}Text{{< /alert >}} (icon optional; named icon="..." also works) */ -}}
+{{- $icon := cond .IsNamedParams (.Get "icon") (.Get 0) | default "triangle-exclamation" -}}
+<div class="alert">
+  <span class="icon" aria-hidden="true">{{ partial "icon.html" $icon }}</span>
+  <div>{{ .Inner | markdownify }}</div>
+</div>
